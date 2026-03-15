@@ -10,7 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { disciplinasdisponiveis } from "@/lib/mock-data";
+
+const PRECO_SEM_LIMITE = 999999;
 
 export interface FiltrosState {
   disciplina: string;
@@ -23,24 +24,26 @@ interface FiltrosProps {
   filtros: FiltrosState;
   onFiltrosChange: (filtros: FiltrosState) => void;
   totalResultados: number;
+  disciplinas: string[];
 }
 
 export function Filtros({
   filtros,
   onFiltrosChange,
   totalResultados,
+  disciplinas,
 }: FiltrosProps) {
   const temFiltrosAtivos =
     filtros.disciplina !== "todas" ||
     filtros.formato !== "todos" ||
-    filtros.precoMax !== 10000 ||
+    filtros.precoMax !== PRECO_SEM_LIMITE ||
     filtros.avaliacaoMin !== 0;
 
   const limparFiltros = () => {
     onFiltrosChange({
       disciplina: "todas",
       formato: "todos",
-      precoMax: 10000,
+      precoMax: PRECO_SEM_LIMITE,
       avaliacaoMin: 0,
     });
   };
@@ -66,7 +69,7 @@ export function Filtros({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="todas">Todas as disciplinas</SelectItem>
-            {disciplinasdisponiveis.map((d) => (
+            {disciplinas.map((d) => (
               <SelectItem key={d} value={d}>
                 {d}
               </SelectItem>
@@ -101,7 +104,8 @@ export function Filtros({
             <SelectValue placeholder="Preço máximo" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="10000">Qualquer preço</SelectItem>
+            <SelectItem value={String(PRECO_SEM_LIMITE)}>Qualquer preço</SelectItem>
+            <SelectItem value="10000">Até 10.000 Kz/h</SelectItem>
             <SelectItem value="2500">Até 2.500 Kz/h</SelectItem>
             <SelectItem value="3000">Até 3.000 Kz/h</SelectItem>
             <SelectItem value="3500">Até 3.500 Kz/h</SelectItem>

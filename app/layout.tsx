@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
+import { cn } from "@/lib/utils";
+
+const outfit = Outfit({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,9 +17,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Estudante Carneiro — Marketplace de Explicadores",
-  description:
-    "Encontra o explicador certo para ti. Conectamos estudantes a professores qualificados em todo Angola.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: "Estudante Carneiro — Encontra o teu explicador",
+    template: "%s",
+  },
+  description: "Encontra explicadores qualificados para aulas presenciais e online em Angola.",
+  openGraph: {
+    title: "Estudante Carneiro — Encontra o teu explicador",
+    description: "Plataforma para marcar aulas com explicadores qualificados em Angola.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
@@ -25,12 +36,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt">
+    <html lang="pt" className={cn("font-sans", outfit.variable)}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Navbar />
-        {children}
+        <div className="pt-16">{children}</div>
       </body>
     </html>
   );

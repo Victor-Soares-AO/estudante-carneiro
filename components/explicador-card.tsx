@@ -12,8 +12,7 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import type { Explicador } from "@/lib/mock-data";
+import type { Explicador } from "@/lib/types/explicador";
 
 function getInitials(nome: string) {
   return nome
@@ -101,8 +100,8 @@ export function ExplicadorCard({ explicador }: ExplicadorCardProps) {
             {explicador.preco_hora.toLocaleString("pt-AO")} Kz
             <span className="font-normal text-muted-foreground">/h</span>
           </p>
-          <Button size="sm" render={<Link href="#" />}>
-            Ver perfil
+          <Button size="sm" asChild>
+            <Link href={`/explicador/${explicador.id}`}>Ver perfil</Link>
           </Button>
         </div>
       </CardFooter>
